@@ -89,7 +89,7 @@ img { max-width: 100%; display: block; }
 .mb-i i:first-child { top: 0; } .mb-i i:last-child { top: 8px; }
 .menu-open .mb-i i:first-child { top: 4px; transform: rotate(45deg); }
 .menu-open .mb-i i:last-child { top: 4px; transform: rotate(-45deg); }
-@media (max-width: 800px) { .top .wrap { grid-template-columns: auto 1fr; } .top .mid { display: none; } .top .talk { display: none; } }
+@media (max-width: 800px) { .top .wrap { grid-template-columns: auto 1fr; } .top .mid { display: none; } .top .right { gap: 18px; } .top .talk { font-size: 13px; padding-block: 12px; } }
 
 .menu-open .top { background: transparent; border-bottom-color: transparent; transform: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .menu-open .top { color: var(--ink); }
@@ -154,6 +154,15 @@ img { max-width: 100%; display: block; }
 .stat .num { display: block; font-size: clamp(120px, 23vw, 400px); line-height: .84; letter-spacing: -0.06em; margin: .03em 0 .05em -0.045em; font-variant-numeric: tabular-nums; overflow: hidden; }
 .stat .in { display: inline-block; }
 .hero-ctrl { display: grid; gap: 14px; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: end; gap: 24px 48px; }
+.hero-main .stat { grid-column: 1; grid-row: 1; }
+.hero-what { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: .6em; }
+@media (max-width: 900px) { .hero-main { grid-template-columns: minmax(0, 1fr); } .hero-what, .hero-main .stat { grid-column: 1; grid-row: auto; } .hero-what { padding-bottom: 0; } }
+.hero-what h1 { margin: 0; color: var(--white); font-weight: 400; font-size: clamp(22px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -0.02em; max-width: 30ch; text-wrap: balance; }
+.hero-what h1 span { display: block; font-weight: 300; color: rgba(255,255,255,.78); font-size: .62em; letter-spacing: -0.01em; margin-top: .45em; }
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; background: var(--lime); color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; transition: transform .3s var(--ease); }
+.hero-cta:hover { transform: translateY(-2px); }
+.hero-cta:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .bars button { all: unset; cursor: pointer; display: grid; gap: 8px; color: var(--white); font-size: 13px; }
 .bars button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
@@ -321,7 +330,7 @@ form { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 label { display: grid; gap: 4px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
 input, select, textarea { font: inherit; font-size: 20px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 10px 0; border-radius: 0; width: 100%; }
-input::placeholder, textarea::placeholder { color: rgba(10,10,10,.45); }
+input::placeholder, textarea::placeholder { color: rgba(10,10,10,.62); }
 select { appearance: none; cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) calc(100% - 12px) 55% / 6px 6px no-repeat, linear-gradient(135deg, var(--ink) 50%, transparent 50%) calc(100% - 6px) 55% / 6px 6px no-repeat; }
 textarea { min-height: 110px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--ink); }
@@ -330,6 +339,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
 .send svg { width: 16px; height: 16px; }
 .msg { margin: 0; font-size: 16px; min-height: 1.5em; }
 .wa { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; }
+.alt-contact { margin: 0; font-size: 13px; color: rgba(10,10,10,.7); }
+.alt-contact a { color: inherit; }
 @media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .f2 { grid-template-columns: 1fr; } .info div { grid-template-columns: 1fr; gap: 2px; } }
 
@@ -394,7 +405,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
       <div class="labels mtop"><span>The Lean Way</span><span>Return Over Creativity</span></div>
       <nav class="mlist" aria-label="Menu principal">
         <a href="#cases" data-img="https://i.ytimg.com/vi/jg1-Pv4Xxmc/maxresdefault.jpg"><small>01</small><span class="lt">Cases</span><em>3 cases de 2026</em></a>
-        <a href="#filmes" data-img="https://i.ytimg.com/vi/gdpjLZMVxks/maxresdefault.jpg"><small>02</small><span class="lt">Filmes</span><em>15 filmes</em></a>
+        <a href="#filmes" data-img="https://i.ytimg.com/vi/gdpjLZMVxks/maxresdefault.jpg"><small>02</small><span class="lt">Filmes</span><em>18 filmes</em></a>
         <a href="#clientes" data-img="https://i.ytimg.com/vi/NsOtfeMiFL0/maxresdefault.jpg"><small>03</small><span class="lt">Clientes</span><em>17 marcas</em></a>
         <a href="#servicos" data-img="https://i.ytimg.com/vi/4Y6knWRTHIM/maxresdefault.jpg"><small>04</small><span class="lt">Serviços</span><em>7 frentes</em></a>
         <a href="#contato" data-img="https://i.ytimg.com/vi/L9JB22cZohc/maxresdefault.jpg"><small>05</small><span class="lt">Contato</span><em>Recife, PE</em></a>
@@ -419,11 +430,17 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     </div>
     <div class="wrap">
       <div class="labels t"><span>The Lean Way</span><span>Return Over Creativity</span></div>
-      <p class="stat" aria-live="polite">
+      <div class="hero-main">
+      <div class="hero-what">
+        <h1>Agência de publicidade full-service.<span>Marca, conteúdo, campanha e mídia, com resultado medido em número.</span></h1>
+        <a class="hero-cta" href="#contato">Vamos conversar <svg width="14" height="14" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+      <p class="stat">
         <span class="pre"><span class="in" id="s-pre">Aumento de</span></span>
         <span class="num"><span class="in" id="s-num">674%</span></span>
         <span class="post"><span class="in" id="s-post">no alcance das publicações</span></span>
       </p>
+      </div>
       <div class="hero-ctrl">
         <div class="bars" role="group" aria-label="Escolher case">
           <button type="button" id="b0" aria-pressed="true" data-i="0"><span class="tr"><i></i></span><span>Becker</span></button>
@@ -531,25 +548,28 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     <div class="wrap">
       <div class="sec-head"><span class="tag">Portfólio</span><h2>Filmes</h2><p>Campanhas, eventos e bastidores, direto do canal da Lean. Clique para assistir sem sair do site.</p></div>
       <div class="chips" role="group" aria-label="Filtrar filmes">
-        <button type="button" id="c-todos" data-f="todos" aria-pressed="true">Todos <sup>15</sup></button>
-        <button type="button" id="c-camp" data-f="campanha" aria-pressed="false">Campanhas <sup>7</sup></button>
+        <button type="button" id="c-todos" data-f="todos" aria-pressed="true">Todos <sup>18</sup></button>
+        <button type="button" id="c-camp" data-f="campanha" aria-pressed="false">Campanhas <sup>10</sup></button>
         <button type="button" id="c-ev" data-f="evento" aria-pressed="false">Eventos <sup>3</sup></button>
         <button type="button" id="c-bt" data-f="bastidor" aria-pressed="false">Bastidores <sup>3</sup></button>
         <button type="button" id="c-pod" data-f="podcast" aria-pressed="false">Podcast <sup>2</sup></button>
       </div>
       <div class="fgrid" id="fgrid">
+        <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="jg1-Pv4Xxmc" data-title="Cuida! Usa Becker, com Priscila Senna, Becker" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/jg1-Pv4Xxmc/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Cuida! Usa Becker, com Priscila Senna</b><span>Becker · 2026</span></span></div>
+        <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="L9JB22cZohc" data-title="Hora Camarada, com Sérgio Mallandro, Camarada Camarão" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/L9JB22cZohc/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Hora Camarada, com Sérgio Mallandro</b><span>Camarada Camarão · 2026</span></span></div>
+        <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="gdpjLZMVxks" data-title="Pintando o Brasil, Tintas Iquine" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/gdpjLZMVxks/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Pintando o Brasil</b><span>Tintas Iquine · 2026</span></span></div>
+        <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="SjIpamcAHPY" data-title="Cuida! Usa Becker, Becker" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/SjIpamcAHPY/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Cuida! Usa Becker</b><span>Becker · 2024</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="1F8HQs8I3Wo" data-title="A porta dos desesperados por diversão, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/1F8HQs8I3Wo/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>A porta dos desesperados por diversão</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="cKkfgfKd-ac" data-title="Jogo Limpo com Galvão e Tino, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/cKkfgfKd-ac/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Jogo Limpo com Galvão e Tino</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="zCRxs65NsqQ" data-title="Profetize, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/zCRxs65NsqQ/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Profetize</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="NsOtfeMiFL0" data-title="Vencedor, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/NsOtfeMiFL0/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Vencedor</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="Hv26AEFlpNQ" data-title="Formiga: a minha cor, Pagbet" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/Hv26AEFlpNQ/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Formiga: a minha cor</b><span>Pagbet · 2024</span></span></div>
-        <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="SjIpamcAHPY" data-title="Cuida! Usa Becker, Becker" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/SjIpamcAHPY/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Cuida! Usa Becker</b><span>Becker · 2024</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="campanha" data-yt="ncCwSsCWpVg" data-title="Sr. Adalberto é acordado por Totoro, Pagbet" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/ncCwSsCWpVg/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Sr. Adalberto é acordado por Totoro</b><span>Pagbet · 2023</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="evento" data-yt="4Y6knWRTHIM" data-title="Superbowl Pernambucano com Priscila Senna, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/4Y6knWRTHIM/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Superbowl Pernambucano com Priscila Senna</b><span>Betnacional · 2024</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="evento" data-yt="hOWKVE6pxsU" data-title="Tardezinha, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/hOWKVE6pxsU/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Tardezinha</b><span>Betnacional · 2024</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="evento" data-yt="Enj0Ono4qjI" data-title="Feira BIS 2024, NSX Group" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/Enj0Ono4qjI/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Feira BIS 2024</b><span>NSX Group · 2024</span></span></div>
-        <div class="film" role="button" tabindex="0" data-cat="bastidor" data-yt="ilFdufwDbtU" data-title="Making of: Vencedor, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/ilFdufwDbtU/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Making of: Vencedor</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="bastidor" data-yt="jaz3s2t3Pr4" data-title="Making of: Cuida! Usa Becker, Becker" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/jaz3s2t3Pr4/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Making of: Cuida! Usa Becker</b><span>Becker · 2024</span></span></div>
+        <div class="film" role="button" tabindex="0" data-cat="bastidor" data-yt="ilFdufwDbtU" data-title="Making of: Vencedor, Betnacional" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/ilFdufwDbtU/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Making of: Vencedor</b><span>Betnacional · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="bastidor" data-yt="C_-7Du8yS3U" data-title="Making of: Paulinho Gogó, Pagbet" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/C_-7Du8yS3U/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Making of: Paulinho Gogó</b><span>Pagbet · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="podcast" data-yt="9lqY1gG_dWc" data-title="Lean Podcast #2: Cannes Lions 2025, Lean Podcast" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/9lqY1gG_dWc/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Lean Podcast #2: Cannes Lions 2025</b><span>Lean Podcast · 2025</span></span></div>
         <div class="film" role="button" tabindex="0" data-cat="podcast" data-yt="unFide4Ag4U" data-title="Lean Podcast #1: SXSW 2025, Lean Podcast" data-cursor="Assistir"><span class="th"><img src="https://i.ytimg.com/vi/unFide4Ag4U/maxresdefault.jpg" alt="" loading="lazy"></span><span class="ft"><b>Lean Podcast #1: SXSW 2025</b><span>Lean Podcast · 2025</span></span></div>
@@ -628,20 +648,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
           <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com"></label>
         </div>
         <div class="f2">
-          <label for="f-tel">Telefone<input id="f-tel" name="telefone" type="tel" autocomplete="tel" required placeholder="(81) 9 0000-0000"></label>
-          <label for="f-assunto">Assunto
-            <select id="f-assunto" name="assunto">
-              <option>Quero ser cliente</option>
-              <option>Quero ser fornecedor</option>
-              <option>Quero ser colaborador</option>
-              <option>Outros assuntos</option>
-            </select>
-          </label>
+          <label for="f-tel">WhatsApp<input id="f-tel" name="telefone" type="tel" autocomplete="tel" required placeholder="(81) 9 0000-0000"></label>
+          <label for="f-empresa">Empresa<input id="f-empresa" name="empresa" autocomplete="organization" required placeholder="Sua marca ou empresa"></label>
         </div>
-        <label for="f-msg">Mensagem<textarea id="f-msg" name="mensagem" required placeholder="Conte para a gente o seu desafio"></textarea></label>
-        <button class="send" type="submit">Enviar mensagem <svg><use href="#arr"/></svg></button>
+        <input type="hidden" name="assunto" value="Quero ser cliente">
+        <label for="f-msg">Mensagem<textarea id="f-msg" name="mensagem" required placeholder="Conte para a gente o desafio da sua marca"></textarea></label>
+        <button class="send" type="submit">Quero conversar com a Lean <svg><use href="#arr"/></svg></button>
         <p class="msg" id="f-msg-out" role="status"></p>
-        <a class="wa" href="https://wa.me/5581997539964" target="_blank" rel="noopener">Prefere o WhatsApp? Fale direto com a gente <svg width="14" height="14"><use href="#arr"/></svg></a>
+        <a class="wa" href="https://wa.me/5581997539964?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Lean%20e%20quero%20conversar%20sobre%20a%20minha%20marca." target="_blank" rel="noopener">Prefere o WhatsApp? Fale direto com a gente <svg width="14" height="14"><use href="#arr"/></svg></a>
+        <p class="alt-contact">É fornecedor ou quer trabalhar na Lean? <a href="https://wa.me/5581997539964?text=Ol%C3%A1%2C%20sou%20fornecedor%20%2F%20quero%20trabalhar%20na%20Lean." target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>
       </form>
     </div>
   </section>
@@ -730,7 +745,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     tl.from(".hero .bg.on", { scale: 1.35, duration: 2.2, ease: "power3.out" }, 0)
       .from(".stat .in", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: .08 }, .15)
       .from(".hero .big-logo", { yPercent: 40, opacity: 0, duration: 1.3, ease: "power4.out" }, .25)
-      .from(".hero-ctrl, .hero .labels.t, .top", { opacity: 0, y: 16, duration: .8, stagger: .08 }, .5);
+      .from(".hero-what, .hero-ctrl, .hero .labels.t, .top", { opacity: 0, y: 16, duration: .8, stagger: .08 }, .5);
   }
   if (hasG && !still && !seen) {
     root.classList.add("js-load");
@@ -899,7 +914,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
   var form = $("#form"), out = $("#f-msg-out");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) { out.textContent = "Preencha nome, e-mail, telefone e mensagem para enviar."; form.reportValidity(); return; }
+    if (!form.checkValidity()) { out.textContent = "Preencha nome, e-mail, WhatsApp, empresa e mensagem para enviar."; form.reportValidity(); return; }
     var body = new URLSearchParams(new FormData(form)).toString();
     out.textContent = "Enviando...";
     fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
