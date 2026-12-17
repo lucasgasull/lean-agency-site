@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lean Agency | Dados, criatividade e método</title>
+<title>Lean Agency | Agência de publicidade full-service em Recife</title>
+<link rel="canonical" href="https://lean-agency.netlify.app/">
 <meta name="description" content="Agência independente com sede em Recife e atuação nacional. Full-service: marca, mídia, conteúdo, influenciadores, promo, patrocínios e ESG.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
@@ -11,12 +12,13 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://lean-agency.netlify.app/">
 <meta property="og:title" content="Lean Agency | Dados, criatividade e método">
-<meta property="og:description" content="Agência independente de Recife com atuação nacional. Campanhas para Betnacional, Becker, Tintas Iquine e Camarada Camarão.">
+<meta property="og:description" content="Agência full-service independente, de Recife para o Brasil. Marca, conteúdo, campanha e mídia para Becker, Tintas Iquine, Camarada Camarão e outras marcas.">
 <meta property="og:image" content="https://lean-agency.netlify.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LEAN. The Lean Way, Return Over Creativity. Dados, criatividade e método.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AdvertisingAgency","name":"Lean Agency","url":"https://lean-agency.netlify.app/","logo":"https://lean-agency.netlify.app/og.jpg","foundingDate":"2019","telephone":"+55 81 99753-9964","address":{"@type":"PostalAddress","streetAddress":"Praça de Casa Forte, 465, 4º andar","addressLocality":"Recife","addressRegion":"PE","postalCode":"52061-420","addressCountry":"BR"},"sameAs":["https://www.instagram.com/leanagencybr/","https://www.youtube.com/@leanagencybr"]}</script>
 <meta name="twitter:image" content="https://lean-agency.netlify.app/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cff200'/%3E%3Cpath d='M18 12h9v32h17v8H18z' fill='%230a0a0a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +51,10 @@ img { max-width: 100%; display: block; }
 .labels { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1.2; padding-bottom: 10px; border-bottom: 2px solid currentColor; }
 .labels > :last-child { text-align: right; }
 .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 200; background: var(--lime); color: var(--ink); padding: 12px 16px; font-weight: 500; text-decoration: none; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+section[id] { scroll-margin-top: 80px; }
+.statement:focus { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .grain { position: absolute; inset: -50%; pointer-events: none; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(4) infinite; }
 @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-3%,2%) } 50% { transform: translate(2%,-3%) } 75% { transform: translate(-2%,-2%) } 100% { transform: translate(0,0) } }
@@ -82,7 +88,7 @@ img { max-width: 100%; display: block; }
 .top .talk { font-size: 14px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
 .top .talk::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.menu-btn { all: unset; cursor: pointer; white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 12px; font-size: 14px; padding: 8px 0; }
+.menu-btn { all: unset; cursor: pointer; white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 12px; font-size: 14px; padding: 8px 0; min-height: 44px; }
 .menu-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 .mb-i { width: 28px; height: 10px; position: relative; display: block; }
 .mb-i i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .5s var(--ease), top .5s var(--ease); }
@@ -132,7 +138,7 @@ img { max-width: 100%; display: block; }
 
 /* Filtros de filmes */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.chips button { all: unset; cursor: pointer; font-size: 14px; padding: 9px 16px; border: 1px solid var(--line-light); border-radius: 999px; color: var(--white); transition: background .3s, color .3s, border-color .3s; }
+.chips button { all: unset; cursor: pointer; font-size: 14px; padding: 11px 16px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--line-light); border-radius: 999px; color: var(--white); transition: background .3s, color .3s, border-color .3s; }
 .chips button sup { font-size: 10px; color: var(--mute); margin-left: 2px; }
 .chips button:hover { border-color: var(--lime); }
 .chips button[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--lime); }
@@ -351,6 +357,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
 .foot .cols b { display: block; color: var(--white); font-weight: 400; margin-bottom: 8px; }
 .foot .cols a { text-decoration: none; display: block; }
 .foot .cols a:hover { color: var(--lime); }
+.foot .end a { color: inherit; margin-left: 12px; }
+.foot .end a:hover { color: var(--lime); }
 .foot .end { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 13px; }
 @media (max-width: 800px) { .foot .cols { grid-template-columns: 1fr 1fr; } }
 
@@ -371,6 +379,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
 </style>
 </head>
 <body>
+<a class="skip" href="#sobre">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="lean" viewBox="686 564 253 101"><path fill-rule="nonzero" fill="currentColor" d="M 845.675781 614.5 L 845.675781 569.8125 C 845.675781 569.332031 845.671875 568.851562 845.675781 568.371094 C 845.707031 564.96875 846.582031 564.070312 849.917969 564.039062 C 851.84375 564.023438 853.769531 564.035156 855.695312 564.039062 C 859.585938 564.042969 860.484375 564.660156 861.976562 568.3125 C 866.800781 580.128906 871.628906 591.941406 876.457031 603.757812 C 876.667969 604.273438 876.84375 604.8125 877.109375 605.300781 C 877.53125 606.082031 878.207031 606.464844 879.105469 606.285156 C 880.058594 606.097656 880.382812 605.433594 880.347656 604.519531 C 880.328125 603.960938 880.34375 603.398438 880.34375 602.835938 C 880.34375 591.625 880.34375 580.414062 880.34375 569.199219 C 880.34375 568.640625 880.320312 568.078125 880.351562 567.519531 C 880.488281 565.140625 881.40625 564.117188 883.757812 564.0625 C 887.285156 563.980469 890.820312 563.976562 894.347656 564.066406 C 896.566406 564.121094 897.5 565.152344 897.667969 567.363281 C 897.710938 567.921875 897.679688 568.484375 897.679688 569.042969 C 897.679688 599.316406 897.652344 629.589844 897.710938 659.863281 C 897.71875 664.226562 896.597656 665.148438 892.519531 664.976562 C 890.675781 664.902344 888.828125 664.980469 886.980469 664.960938 C 883.835938 664.925781 882.683594 664.117188 881.699219 661.140625 C 876.746094 646.15625 871.804688 631.167969 866.859375 616.183594 C 866.660156 615.578125 866.484375 614.953125 866.199219 614.390625 C 865.769531 613.542969 864.984375 613.414062 864.132812 613.574219 C 863.257812 613.738281 863 614.359375 863.011719 615.164062 C 863.019531 615.726562 863.011719 616.285156 863.011719 616.84375 C 863.011719 631.261719 863.011719 645.675781 863.007812 660.09375 C 863.007812 664.226562 862.265625 664.960938 858.101562 664.964844 C 855.375 664.964844 852.644531 664.980469 849.917969 664.960938 C 846.574219 664.9375 845.679688 664.039062 845.679688 660.632812 C 845.671875 645.253906 845.675781 629.878906 845.675781 614.5 "/><path fill-rule="nonzero" fill="currentColor" d="M 812.070312 630.839844 C 812.628906 630.839844 813.191406 630.84375 813.753906 630.839844 C 816.621094 630.8125 817.453125 629.953125 817.207031 627.027344 C 816.90625 623.449219 816.515625 619.878906 816.160156 616.304688 C 815.714844 611.859375 815.28125 607.414062 814.820312 602.96875 C 814.535156 600.191406 814.199219 597.417969 813.898438 594.640625 C 813.792969 593.65625 813.414062 592.945312 812.316406 592.890625 C 811.351562 592.84375 810.710938 593.503906 810.550781 594.757812 C 810.367188 596.183594 810.210938 597.609375 810.078125 599.039062 C 809.710938 603.015625 809.398438 606.992188 808.996094 610.964844 C 808.441406 616.441406 807.828125 621.910156 807.242188 627.386719 C 807.214844 627.621094 807.203125 627.867188 807.214844 628.105469 C 807.304688 629.8125 808.199219 630.734375 809.90625 630.832031 C 810.625 630.871094 811.347656 630.839844 812.070312 630.839844 M 812.28125 564.035156 C 815.328125 564.035156 818.375 564.019531 821.421875 564.042969 C 824.554688 564.070312 825.570312 564.996094 825.980469 568.035156 C 827.066406 576.101562 828.195312 584.160156 829.25 592.230469 C 830.132812 598.953125 830.902344 605.691406 831.777344 612.417969 C 832.652344 619.140625 833.632812 625.851562 834.515625 632.574219 C 835.238281 638.109375 835.871094 643.660156 836.578125 649.199219 C 837.105469 653.316406 837.660156 657.425781 838.25 661.53125 C 838.558594 663.699219 837.859375 664.851562 835.703125 664.917969 C 831.855469 665.035156 828.003906 665.019531 824.15625 664.917969 C 822.167969 664.863281 821.285156 664.035156 820.910156 662.027344 C 820.542969 660.070312 820.394531 658.074219 820.15625 656.09375 C 819.839844 653.480469 819.578125 650.855469 819.199219 648.25 C 818.890625 646.117188 817.964844 645.3125 815.871094 645.269531 C 813.464844 645.226562 811.058594 645.226562 808.652344 645.269531 C 806.585938 645.308594 805.5 646.234375 805.253906 648.222656 C 804.730469 652.5 804.242188 656.78125 803.796875 661.070312 C 803.507812 663.828125 802.453125 664.914062 799.648438 664.953125 C 796.28125 665 792.910156 664.964844 789.542969 664.960938 C 789.222656 664.960938 788.898438 664.972656 788.582031 664.925781 C 786.808594 664.65625 786.171875 663.984375 786.300781 662.191406 C 786.464844 659.882812 786.746094 657.582031 787.035156 655.285156 C 787.621094 650.613281 788.238281 645.949219 788.863281 641.285156 C 789.441406 637.015625 790.074219 632.753906 790.632812 628.484375 C 791.195312 624.210938 791.679688 619.929688 792.234375 615.65625 C 792.785156 611.386719 793.394531 607.121094 793.960938 602.851562 C 794.515625 598.65625 795.035156 594.460938 795.582031 590.269531 C 796.164062 585.839844 796.757812 581.414062 797.339844 576.984375 C 797.722656 574.054688 798.199219 571.136719 798.441406 568.195312 C 798.703125 564.949219 800.484375 564 802.898438 564.027344 C 806.027344 564.066406 809.152344 564.035156 812.28125 564.035156 "/><path fill-rule="nonzero" fill="currentColor" d="M 757.570312 564.035156 C 763.023438 564.035156 768.476562 564.035156 773.933594 564.039062 C 774.492188 564.039062 775.058594 564.003906 775.617188 564.0625 C 777.78125 564.277344 778.609375 565.097656 778.664062 567.296875 C 778.734375 569.9375 778.738281 572.582031 778.664062 575.222656 C 778.605469 577.484375 777.703125 578.367188 775.359375 578.433594 C 772.550781 578.511719 769.742188 578.453125 766.9375 578.453125 C 763.648438 578.457031 760.359375 578.4375 757.070312 578.460938 C 754.640625 578.480469 753.71875 579.371094 753.710938 581.757812 C 753.691406 588.882812 753.691406 596.007812 753.714844 603.132812 C 753.722656 605.40625 754.632812 606.304688 756.925781 606.320312 C 761.015625 606.351562 765.105469 606.328125 769.199219 606.328125 C 769.757812 606.328125 770.320312 606.308594 770.882812 606.335938 C 773.445312 606.472656 774.296875 607.324219 774.339844 609.910156 C 774.378906 612.3125 774.378906 614.714844 774.339844 617.113281 C 774.300781 619.820312 773.445312 620.707031 770.703125 620.734375 C 766.210938 620.78125 761.71875 620.71875 757.230469 620.773438 C 756.394531 620.785156 755.484375 620.996094 754.746094 621.382812 C 753.929688 621.808594 753.695312 622.703125 753.699219 623.65625 C 753.714844 631.660156 753.683594 639.667969 753.722656 647.671875 C 753.734375 649.664062 754.78125 650.53125 757.015625 650.539062 C 762.707031 650.558594 768.402344 650.542969 774.097656 650.550781 C 774.820312 650.550781 775.554688 650.53125 776.253906 650.671875 C 777.820312 650.976562 778.566406 651.671875 778.625 653.253906 C 778.738281 656.210938 778.738281 659.179688 778.644531 662.136719 C 778.589844 663.820312 777.796875 664.578125 776.140625 664.867188 C 775.4375 664.988281 774.703125 664.960938 773.984375 664.960938 C 762.996094 664.964844 752.003906 664.964844 741.015625 664.964844 C 740.617188 664.964844 740.210938 664.980469 739.8125 664.957031 C 737.265625 664.816406 736.390625 663.941406 736.378906 661.363281 C 736.351562 656 736.371094 650.636719 736.371094 645.269531 C 736.371094 619.730469 736.371094 594.191406 736.371094 568.652344 C 736.371094 564.722656 737.039062 564.042969 740.964844 564.039062 C 746.5 564.03125 752.035156 564.035156 757.570312 564.035156 "/><path fill-rule="nonzero" fill="currentColor" d="M 686.292969 614.511719 C 686.292969 599.296875 686.289062 584.085938 686.292969 568.875 C 686.292969 564.769531 687.042969 564.039062 691.230469 564.039062 C 693.957031 564.035156 696.6875 564.019531 699.414062 564.039062 C 702.65625 564.066406 703.597656 564.976562 703.621094 568.160156 C 703.644531 572.003906 703.625 575.847656 703.625 579.691406 L 703.625 645.5 C 703.625 645.980469 703.621094 646.460938 703.628906 646.941406 C 703.65625 649.707031 704.445312 650.53125 707.160156 650.539062 C 712.617188 650.558594 718.070312 650.542969 723.527344 650.546875 C 727.941406 650.546875 728.601562 651.222656 728.605469 655.734375 C 728.605469 657.496094 728.636719 659.257812 728.597656 661.015625 C 728.527344 663.980469 727.605469 664.949219 724.695312 664.953125 C 713.222656 664.976562 701.753906 664.976562 690.28125 664.953125 C 687.179688 664.949219 686.296875 663.960938 686.296875 660.625 C 686.285156 645.253906 686.292969 629.882812 686.292969 614.511719 "/><path fill-rule="nonzero" fill="currentColor" d="M 923.535156 575.695312 L 922.039062 575.695312 L 922.039062 578.25 L 923.535156 578.25 C 923.953125 578.261719 924.285156 578.160156 924.527344 577.933594 C 924.769531 577.710938 924.890625 577.398438 924.890625 576.992188 C 924.890625 576.585938 924.769531 576.265625 924.527344 576.039062 C 924.285156 575.808594 923.953125 575.695312 923.535156 575.695312 M 929.410156 585.835938 L 925.207031 585.835938 L 923.023438 581.511719 L 922.039062 581.511719 L 922.039062 585.835938 L 918.109375 585.835938 L 918.109375 572.078125 L 923.613281 572.078125 C 925.105469 572.078125 926.351562 572.523438 927.347656 573.414062 C 928.332031 574.292969 928.820312 575.457031 928.820312 576.914062 C 928.820312 577.726562 928.632812 578.460938 928.261719 579.113281 C 927.886719 579.769531 927.367188 580.300781 926.699219 580.707031 Z M 929.410156 585.835938 "/><path fill-rule="nonzero" fill="currentColor" d="M 912.597656 579.011719 C 912.539062 585.332031 916.753906 589.625 923.101562 589.707031 C 929.5625 589.796875 933.855469 585.621094 933.90625 579.207031 C 933.957031 572.753906 929.648438 568.277344 923.285156 568.285156 C 917.800781 568.292969 912.449219 572 912.597656 579.011719 M 938.691406 579.082031 C 939.054688 587.265625 932.828125 594.097656 923.253906 594.132812 C 914.523438 594.160156 907.851562 587.90625 907.804688 579.691406 C 907.753906 570.375 913.867188 564.0625 922.917969 564 C 932.488281 563.933594 938.980469 570.335938 938.691406 579.082031 "/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M5 19L19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
@@ -460,7 +469,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     </div>
   </div>
 
-  <section class="statement band" id="sobre">
+  <section class="statement band" id="sobre" tabindex="-1">
     <div class="wrap">
       <span class="tag">Somos a Lean</span>
       <p class="say" id="say">Uma agência full-service, independente, com sede em Recife <span class="pic" style="background-image:url(https://i.ytimg.com/vi/gdpjLZMVxks/maxresdefault.jpg)"></span> e atuação nacional. A gente acredita que criatividade boa <em>se prova</em> em números: alcance, retenção, venda. Por isso, cada ideia nasce com objetivo claro <span class="pic" style="background-image:url(https://i.ytimg.com/vi/jg1-Pv4Xxmc/maxresdefault.jpg)"></span> e KPI bem definido.</p>
@@ -476,7 +485,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     <div class="wrap">
       <div class="labels"><span>A Lean em números</span><span>Desde 2019</span></div>
       <div class="ngrid">
-        <div><b data-to="2019">2019</b><span>Fundada em Recife, com atuação nacional.</span></div>
+        <div><b>R$&nbsp;1&nbsp;bi</b><span>Mais de R$ 1 bilhão em mídia administrada pela Lean até 2026.</span></div>
         <div><b data-to="23">23</b><span>prêmios: 12 no Festival Cria PE e 11 nos Prémios Lusófonos da Criatividade.</span></div>
         <div><b data-to="53">53</b><span>shortlists no Festival Cria PE 2026, com 24 peças selecionadas.</span></div>
         <div><b>1º</b><span>unicórnio das bets do Brasil: a marca Betnacional, construída com a Lean.</span></div>
@@ -582,22 +591,22 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     <div class="wrap">
       <div class="sec-head"><span class="tag">Quem confia</span><h2>Clientes</h2><p>Marcas de esporte, varejo, consumo e causas sociais que já trabalharam com a Lean.</p></div>
       <div class="cgrid">
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Betnacional.png" alt="Betnacional" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv"><img src="https://lean.ag/wp-content/uploads/2025/01/Becker-1.png" alt="Becker" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Maxplural.png" alt="MaxPlural" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/03/Logo-Bueno@3x-e1742581505830.png" alt="Bueno Wines" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Zro.png" alt="Z.ro Bank" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/ViniJr.png" alt="Instituto Vini Jr." loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Camarada@4x.png" alt="Camarada Camarão" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Como-Registrar.png" alt="Como Registrar" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Naturemix@4x.png" alt="Naturemix" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv"><img src="https://lean.ag/wp-content/uploads/2025/01/America@4x-1.png" alt="América Futebol Clube" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/CastFC.png" alt="Cast FC" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv wide"><img src="https://lean.ag/wp-content/uploads/2025/01/Movicidade.png" alt="Movicidade" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://lean.ag/wp-content/uploads/2025/01/Fenix.png" alt="Fênix Consultoria Empresarial" loading="lazy" width="200" height="80"></div>
-        <div class="lg raw"><img src="https://www.iquine.com.br/assets/img/content/logo.svg" alt="Tintas Iquine" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/betnacional.webp" alt="Betnacional" loading="lazy" width="200" height="80"></div>
+        <div class="lg inv"><img src="img/clientes/becker.webp" alt="Becker" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/maxplural.webp" alt="MaxPlural" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/bueno.webp" alt="Bueno Wines" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/zro.webp" alt="Z.ro Bank" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/vinijr.webp" alt="Instituto Vini Jr." loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/camarada.webp" alt="Camarada Camarão" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/como-registrar.webp" alt="Como Registrar" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/naturemix.webp" alt="Naturemix" loading="lazy" width="200" height="80"></div>
+        <div class="lg inv"><img src="img/clientes/america.webp" alt="América Futebol Clube" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/castfc.webp" alt="Cast FC" loading="lazy" width="200" height="80"></div>
+        <div class="lg inv wide"><img src="img/clientes/movicidade.webp" alt="Movicidade" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/fenix.webp" alt="Fênix Consultoria Empresarial" loading="lazy" width="200" height="80"></div>
+        <div class="lg raw"><img src="img/clientes/iquine.svg" alt="Tintas Iquine" loading="lazy" width="200" height="80"></div>
         <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="https://www.baudomilhao.com.br/logo-bau-do-milhao.webp" alt="Baú do Milhão" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/baudomilhao.webp" alt="Baú do Milhão" loading="lazy" width="200" height="80"></div>
         <div class="lg"><img src="img/clientes/oculum.png" alt="Oculum" loading="lazy" width="200" height="80"></div>
         <a class="you" href="#contato">Sua marca aqui <svg width="14" height="14"><use href="#arr"/></svg></a>
       </div>
@@ -635,7 +644,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
         <h2>Vamos <em>conversar?</em></h2>
         <dl class="info">
           <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5581997539964" target="_blank" rel="noopener">+55 81 99753-9964</a></dd></div>
-          <div><dt>Telefone</dt><dd>+55 81 99228-0466</dd></div>
+          <div><dt>Telefone</dt><dd><a href="tel:+5581992280466">+55 81 99228-0466</a></dd></div>
           <div><dt>Endereço</dt><dd>Praça de Casa Forte, 465, 4º andar<br>Casa Forte, Recife, PE, 52061-420</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/leanagencybr/" target="_blank" rel="noopener">@leanagencybr</a></dd></div>
         </dl>
@@ -655,6 +664,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
         <label for="f-msg">Mensagem<textarea id="f-msg" name="mensagem" required placeholder="Conte para a gente o desafio da sua marca"></textarea></label>
         <button class="send" type="submit">Quero conversar com a Lean <svg><use href="#arr"/></svg></button>
         <p class="msg" id="f-msg-out" role="status"></p>
+        <p class="alt-contact">Usamos seus dados só para responder a este contato. <a href="/privacidade/">Política de privacidade</a>.</p>
         <a class="wa" href="https://wa.me/5581997539964?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Lean%20e%20quero%20conversar%20sobre%20a%20minha%20marca." target="_blank" rel="noopener">Prefere o WhatsApp? Fale direto com a gente <svg width="14" height="14"><use href="#arr"/></svg></a>
         <p class="alt-contact">É fornecedor ou quer trabalhar na Lean? <a href="https://wa.me/5581997539964?text=Ol%C3%A1%2C%20sou%20fornecedor%20%2F%20quero%20trabalhar%20na%20Lean." target="_blank" rel="noopener">Fale pelo WhatsApp</a>.</p>
       </form>
@@ -672,7 +682,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
       <div><b>Siga</b><a href="https://www.instagram.com/leanagencybr/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@leanagencybr" target="_blank" rel="noopener">YouTube</a></div>
     </div>
     <svg class="logo" id="foot-logo" viewBox="0 0 253 101" role="img" aria-label="LEAN"><use href="#lean"/></svg>
-    <div class="end"><span>© 2026 Lean Agency. Todos os direitos reservados.</span><span>Praça de Casa Forte, 465, Recife, PE</span></div>
+    <div class="end"><span>© <span id="ano">2026</span> Lean Agency. Todos os direitos reservados. <a href="/privacidade/">Privacidade</a></span><span>Praça de Casa Forte, 465, Recife, PE</span></div>
   </div>
 </footer>
 
@@ -705,6 +715,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
       var id = a.getAttribute("href"); var t = id.length > 1 && document.querySelector(id);
       if (!t) return; e.preventDefault(); if (lenis) lenis.start();
       if (lenis) lenis.scrollTo(t, { offset: 0, duration: 1.4 }); else t.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      if (t.getAttribute("tabindex") === "-1") t.focus({ preventScroll: true });
     });
   });
 
@@ -856,6 +867,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     });
   }
 
+  /* Ano do rodapé */
+  var ano = $("#ano"); if (ano) ano.textContent = new Date().getFullYear();
+
   /* Relógio de Recife */
   var clock = $("#clock");
   function tick() { try { clock.textContent = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Recife" }).format(new Date()); } catch (e) {} }
@@ -916,7 +930,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px so
     e.preventDefault();
     if (!form.checkValidity()) { out.textContent = "Preencha nome, e-mail, WhatsApp, empresa e mensagem para enviar."; form.reportValidity(); return; }
     var body = new URLSearchParams(new FormData(form)).toString();
-    out.textContent = "Enviando...";
+    out.textContent = "Enviando…";
     fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
       .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); out.textContent = "Mensagem enviada. A Lean vai entrar em contato com você."; })
       .catch(function () { out.textContent = "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp."; });
