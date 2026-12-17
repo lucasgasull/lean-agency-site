@@ -305,11 +305,13 @@ section[id] { scroll-margin-top: 80px; }
 .cgrid .lg.tall img { height: 64%; }
 .cgrid .lg:hover img { filter: none; transform: scale(1.06); }
 @media (max-width: 900px) { .cgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .cgrid { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { width: 66%; } }
+@media (max-width: 600px) { .cgrid:not(.past) { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { width: 66%; } }
 .past-h { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin: clamp(56px, 7vw, 96px) 0 20px; }
 .past-h h3 { margin: 0; font-size: clamp(36px, 4.6vw, 72px); font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
 .past-h p { margin: 0; color: var(--mute-ink); max-width: 34ch; }
+.cgrid.past { grid-template-columns: repeat(3, 1fr); }
 .cgrid.past div { aspect-ratio: 16 / 7; }
+@media (min-width: 1100px) { .cgrid.past { grid-template-columns: repeat(9, 1fr); } .cgrid.past div { aspect-ratio: 4 / 3; } .cgrid.past .lg img { width: 74%; } }
 .cgrid.past .lg img { opacity: .7; }
 .cgrid.past .lg:hover img { opacity: 1; }
 .creds { margin-top: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
