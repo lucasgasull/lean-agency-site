@@ -296,23 +296,21 @@ section[id] { scroll-margin-top: 80px; }
 .cgrid .you { border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--lime); color: var(--ink); text-decoration: none; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.02em; transition: background .3s, color .3s; }
 .cgrid .you:hover { background: var(--ink); color: var(--lime); }
 .cgrid .lg { overflow: hidden; }
-.cgrid .lg img { width: 58%; height: 42%; object-fit: contain; filter: brightness(0); transition: filter .3s, transform .5s var(--ease); }
-.cgrid .lg.inv img { filter: grayscale(1) invert(1); height: 64%; }
-.cgrid .lg.inv:hover img { filter: grayscale(1); }
-.cgrid .lg.inv.wide img { height: 42%; }
-.cgrid .lg.raw img { filter: grayscale(1) contrast(1.4); height: 54%; }
-.cgrid .lg.raw:hover img { filter: none; }
-.cgrid .lg.tall img { height: 64%; }
-.cgrid .lg:hover img { filter: none; transform: scale(1.06); }
+.cgrid .lg img { width: auto; height: var(--h, 40%); max-width: 80%; object-fit: contain; filter: brightness(0); transition: filter .3s, transform .5s var(--ease); }
+.cgrid .lg.raw img { filter: grayscale(1) contrast(1.25) brightness(.85); }
+.cgrid .lg:hover img { filter: brightness(0) invert(1); transform: scale(1.05); }
+.cgrid .lg.raw:hover img { filter: grayscale(1) invert(1); }
 @media (max-width: 900px) { .cgrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .cgrid:not(.past) { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { width: 66%; } }
-.past-h { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin: clamp(56px, 7vw, 96px) 0 20px; }
-.past-h h3 { margin: 0; font-size: clamp(36px, 4.6vw, 72px); font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
-.past-h p { margin: 0; color: var(--mute-ink); max-width: 34ch; }
+@media (max-width: 600px) { .cgrid:not(.past) { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { max-width: 84%; } }
+.sub-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 24px; flex-wrap: wrap; margin: 0 0 20px; }
+.past-h { margin-top: clamp(56px, 7vw, 96px); }
+.sub-h h3 { margin: 0; font-size: clamp(32px, 3.6vw, 56px); font-weight: 400; letter-spacing: -0.045em; line-height: 1; }
+.sub-h p { margin: 0; color: var(--mute-ink); }
+.sub-h b { font-weight: 500; color: var(--ink); }
 .cgrid.past { grid-template-columns: repeat(3, 1fr); }
 .cgrid.past div { aspect-ratio: 16 / 7; }
-@media (min-width: 1100px) { .cgrid.past { grid-template-columns: repeat(9, 1fr); } .cgrid.past div { aspect-ratio: 4 / 3; } .cgrid.past .lg img { width: 74%; } }
-.cgrid.past .lg img { opacity: .7; }
+@media (min-width: 1100px) { .cgrid.past { grid-template-columns: repeat(9, 1fr); } .cgrid.past div { aspect-ratio: 4 / 3; } }
+.cgrid.past .lg img { opacity: .72; }
 .cgrid.past .lg:hover img { opacity: 1; }
 .creds { margin-top: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
 .creds-h { display: grid; gap: 12px; align-content: start; }
@@ -608,32 +606,33 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
   <section class="clients band" id="clientes">
     <div class="wrap">
-      <div class="sec-head"><span class="tag">Clientes</span><h2>Quem confia</h2><p>Marcas que trabalham com a Lean hoje, em esporte, varejo, consumo, saúde e mercado imobiliário.</p></div>
+      <div class="sec-head"><span class="tag">Quem confia na Lean</span><h2>Clientes</h2><p>Marcas de esporte, indústria, varejo, saúde e mercado imobiliário que escolheram a Lean.</p></div>
+      <div class="sub-h"><h3>Quem confia</h3><p><b>11 marcas</b> trabalhando com a Lean hoje.</p></div>
       <div class="cgrid">
-        <div class="lg raw"><img src="img/clientes/iquine.svg" alt="Tintas Iquine" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv"><img src="img/clientes/becker.webp" alt="Becker" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/camarada.webp" alt="Camarada Camarão" loading="lazy" width="200" height="80"></div>
-        <div class="lg tall"><img src="img/clientes/frisabor.webp" alt="Sorvetes Frisabor" loading="lazy" width="200" height="80"></div>
-        <div class="lg tall"><img src="img/clientes/due.webp" alt="DUE Incorporadora" loading="lazy" width="200" height="80"></div>
-        <div class="lg tall"><img src="img/clientes/ifp.webp" alt="Instituto do Fígado e Transplantes de Pernambuco" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv"><img src="img/clientes/america.webp" alt="América Futebol Clube" loading="lazy" width="200" height="80"></div>
-        <div class="lg inv wide"><img src="img/clientes/movicidade.webp" alt="Movicidade" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/como-registrar.webp" alt="Como Registrar" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/castfc.webp" alt="Cast FC" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/fenix.webp" alt="Fênix Consultoria Empresarial" loading="lazy" width="200" height="80"></div>
+        <div class="lg raw"><img src="img/clientes/iquine.svg" alt="Tintas Iquine" loading="lazy" width="200" height="80" style="--h:37%"></div>
+        <div class="lg raw"><img src="img/clientes/becker.webp" alt="Becker" loading="lazy" width="200" height="80" style="--h:43%"></div>
+        <div class="lg"><img src="img/clientes/camarada.webp" alt="Camarada Camarão" loading="lazy" width="200" height="80" style="--h:27%"></div>
+        <div class="lg"><img src="img/clientes/frisabor.webp" alt="Sorvetes Frisabor" loading="lazy" width="200" height="80" style="--h:36%"></div>
+        <div class="lg"><img src="img/clientes/due.webp" alt="DUE Incorporadora" loading="lazy" width="200" height="80" style="--h:46%"></div>
+        <div class="lg"><img src="img/clientes/ifp.webp" alt="Instituto do Fígado e Transplantes de Pernambuco" loading="lazy" width="200" height="80" style="--h:46%"></div>
+        <div class="lg"><img src="img/clientes/america.webp" alt="América Futebol Clube" loading="lazy" width="200" height="80" style="--h:41%"></div>
+        <div class="lg"><img src="img/clientes/movicidade.webp" alt="Movicidade" loading="lazy" width="200" height="80" style="--h:23%"></div>
+        <div class="lg"><img src="img/clientes/como-registrar.webp" alt="Como Registrar" loading="lazy" width="200" height="80" style="--h:29%"></div>
+        <div class="lg"><img src="img/clientes/castfc.webp" alt="Cast FC" loading="lazy" width="200" height="80" style="--h:34%"></div>
+        <div class="lg"><img src="img/clientes/fenix.webp" alt="Fênix Consultoria Empresarial" loading="lazy" width="200" height="80" style="--h:41%"></div>
         <a class="you" href="#contato">Sua marca aqui <svg width="14" height="14"><use href="#arr"/></svg></a>
       </div>
-      <div class="past-h"><h3>Quem confiou</h3><p>Marcas que já construíram campanhas com a Lean.</p></div>
+      <div class="sub-h past-h"><h3>Quem confiou</h3><p><b>9 marcas</b> que já passaram pela Lean.</p></div>
       <div class="cgrid past">
-        <div class="lg"><img src="img/clientes/betnacional.webp" alt="Betnacional" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/vinijr.webp" alt="Instituto Vini Jr." loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/zro.webp" alt="Z.ro Bank" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/naturemix.webp" alt="Naturemix" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/maxplural.webp" alt="MaxPlural" loading="lazy" width="200" height="80"></div>
-        <div class="lg tall"><img src="img/clientes/bueno.webp" alt="Bueno Wines" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/baudomilhao.webp" alt="Baú do Milhão" loading="lazy" width="200" height="80"></div>
-        <div class="lg"><img src="img/clientes/oculum.png" alt="Oculum" loading="lazy" width="200" height="80"></div>
+        <div class="lg"><img src="img/clientes/betnacional.webp" alt="Betnacional" loading="lazy" width="200" height="80" style="--h:29%"></div>
+        <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80" style="--h:43%"></div>
+        <div class="lg"><img src="img/clientes/vinijr.webp" alt="Instituto Vini Jr." loading="lazy" width="200" height="80" style="--h:32%"></div>
+        <div class="lg"><img src="img/clientes/zro.webp" alt="Z.ro Bank" loading="lazy" width="200" height="80" style="--h:34%"></div>
+        <div class="lg"><img src="img/clientes/naturemix.webp" alt="Naturemix" loading="lazy" width="200" height="80" style="--h:23%"></div>
+        <div class="lg"><img src="img/clientes/maxplural.webp" alt="MaxPlural" loading="lazy" width="200" height="80" style="--h:18%"></div>
+        <div class="lg"><img src="img/clientes/bueno.webp" alt="Bueno Wines" loading="lazy" width="200" height="80" style="--h:41%"></div>
+        <div class="lg"><img src="img/clientes/baudomilhao.webp" alt="Baú do Milhão" loading="lazy" width="200" height="80" style="--h:16%"></div>
+        <div class="lg"><img src="img/clientes/oculum.png" alt="Oculum" loading="lazy" width="200" height="80" style="--h:24%"></div>
       </div>
       <div class="creds">
         <div class="creds-h"><span class="tag">Credenciais</span><p>O que garante que o seu investimento está em boas mãos.</p></div>
