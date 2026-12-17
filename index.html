@@ -204,7 +204,7 @@ section[id] { scroll-margin-top: 80px; }
 .say { margin: 0; font-size: clamp(36px, 5.6vw, 92px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 400; text-wrap: balance; }
 .say em { font-family: var(--serif); letter-spacing: -0.02em; color: var(--lime); }
 .say .pic { display: inline-block; height: .78em; width: 1.39em; vertical-align: -.06em; background-size: cover; background-position: center; border-radius: 999px; }
-.pillars { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--line); }
+.pillars { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 380px); gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid var(--line); }
 .pillars div { padding: 20px 24px 0 0; display: grid; gap: 10px; }
 .pillars b { font-weight: 300; font-size: clamp(44px, 4.6vw, 72px); letter-spacing: -0.05em; line-height: 1; color: var(--lime); }
 .pillars span { color: var(--mute); max-width: 30ch; }
@@ -223,10 +223,10 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Cases */
 .cases { padding-block: clamp(96px, 12vw, 160px) 40px; }
-.sec-head { display: grid; grid-template-columns: 220px 1fr auto; gap: 32px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
+.sec-head { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
 .sec-head .tag { color: var(--mute); }
 .sec-head h2 { margin: 0; font-size: clamp(56px, 9vw, 150px); line-height: .9; letter-spacing: -0.055em; font-weight: 400; }
-.sec-head p { margin: 0; color: var(--mute); max-width: 34ch; }
+.sec-head p { margin: 0; color: var(--mute); }
 @media (max-width: 900px) { .sec-head { grid-template-columns: 1fr; gap: 12px; } }
 .stack { display: grid; gap: 24px; }
 .card { position: sticky; top: 88px; background: var(--ink-2); border: 1px solid var(--line); display: grid; grid-template-columns: 1.5fr 1fr; align-items: start; transform-origin: center top; }
@@ -279,7 +279,7 @@ section[id] { scroll-margin-top: 80px; }
 /* Reconhecimento */
 .recog { padding-block: clamp(96px, 12vw, 160px) 0; }
 .rlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.rlist li { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease); }
+.rlist li { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .4s var(--ease); }
 .rlist li:hover { padding-left: 12px; }
 .rlist .y { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
 .rlist b { font-weight: 400; font-size: clamp(24px, 2.6vw, 40px); letter-spacing: -0.035em; line-height: 1.05; }
@@ -300,11 +300,12 @@ section[id] { scroll-margin-top: 80px; }
 .cgrid .lg:hover img { filter: brightness(0) invert(1); transform: scale(1.05); }
 @media (max-width: 900px) { .cgrid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .cgrid:not(.past) { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { max-width: 84%; } }
-.sub-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 24px; flex-wrap: wrap; margin: 0 0 20px; }
+.sub-h { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 380px); gap: 8px 32px; align-items: end; margin: 0 0 20px; }
+.sub-h .tag { color: var(--mute-ink); padding-bottom: 6px; }
+@media (max-width: 900px) { .sub-h { grid-template-columns: 1fr; } .sub-h .tag { padding: 0; } }
 .past-h { margin-top: clamp(56px, 7vw, 96px); }
 .sub-h h3 { margin: 0; font-size: clamp(32px, 3.6vw, 56px); font-weight: 400; letter-spacing: -0.045em; line-height: 1; }
 .sub-h p { margin: 0; color: var(--mute-ink); }
-.sub-h b { font-weight: 500; color: var(--ink); }
 .cgrid.past { grid-template-columns: repeat(3, 1fr); }
 .cgrid.past div { aspect-ratio: 16 / 7; }
 @media (min-width: 1100px) { .cgrid.past { grid-template-columns: repeat(9, 1fr); } .cgrid.past div { aspect-ratio: 4 / 3; } }
@@ -338,7 +339,8 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Contato */
 .contact { background: var(--lime); color: var(--ink); padding-block: clamp(80px, 10vw, 140px); position: relative; overflow: hidden; }
-.contact .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 112px); }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 0; }
+.contact .wrap > div { padding-right: clamp(32px, 5vw, 96px); }
 .contact h2 { margin: 0 0 40px; font-size: clamp(64px, 10vw, 176px); line-height: .88; letter-spacing: -0.06em; font-weight: 400; }
 .contact h2 em { font-family: var(--serif); letter-spacing: -0.035em; }
 .info { margin: 0; border-top: 1px solid var(--ink); }
@@ -368,7 +370,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 /* Rodapé */
 .foot { padding-block: 48px max(24px, env(safe-area-inset-bottom, 0px)); color: var(--lime); overflow: hidden; }
 .foot .wrap { display: grid; gap: 32px; }
-.foot .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; color: var(--mute); font-size: 14px; }
+.foot .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 0; color: var(--mute); font-size: 14px; }
+.foot .cols > div { padding-right: 24px; }
 .foot .cols b { display: block; color: var(--white); font-weight: 400; margin-bottom: 8px; }
 .foot .cols a { text-decoration: none; display: block; }
 .foot .cols a:hover { color: var(--lime); }
@@ -605,7 +608,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   <section class="clients band" id="clientes">
     <div class="wrap">
       <div class="sec-head"><span class="tag">Marcas</span><h2>Clientes</h2><p>Marcas de esporte, indústria, varejo, saúde e mercado imobiliário que escolheram a Lean.</p></div>
-      <div class="sub-h"><h3>Quem confia</h3><p><b>11 marcas</b> trabalhando com a Lean hoje.</p></div>
+      <div class="sub-h"><span class="tag">11 marcas</span><h3>Quem confia</h3><p>Marcas que trabalham com a Lean hoje.</p></div>
       <div class="cgrid">
         <div class="lg"><img src="img/clientes/iquine.webp" alt="Tintas Iquine" loading="lazy" width="200" height="80" style="--h:43%"></div>
         <div class="lg"><img src="img/clientes/becker-3.webp" alt="Becker" loading="lazy" width="200" height="80" style="--h:64%"></div>
@@ -620,7 +623,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
         <div class="lg"><img src="img/clientes/fenix.webp" alt="Fênix Consultoria Empresarial" loading="lazy" width="200" height="80" style="--h:59%"></div>
         <a class="you" href="#contato">Sua marca aqui <svg width="14" height="14"><use href="#arr"/></svg></a>
       </div>
-      <div class="sub-h past-h"><h3>Quem confiou</h3><p><b>9 marcas</b> que já passaram pela Lean.</p></div>
+      <div class="sub-h past-h"><span class="tag">9 marcas</span><h3>Quem confiou</h3><p>Marcas que já passaram pela Lean.</p></div>
       <div class="cgrid past">
         <div class="lg"><img src="img/clientes/betnacional.webp" alt="Betnacional" loading="lazy" width="200" height="80" style="--h:42%"></div>
         <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80" style="--h:50%"></div>
