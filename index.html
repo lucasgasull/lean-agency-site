@@ -296,10 +296,8 @@ section[id] { scroll-margin-top: 80px; }
 .cgrid .you { border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--lime); color: var(--ink); text-decoration: none; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.02em; transition: background .3s, color .3s; }
 .cgrid .you:hover { background: var(--ink); color: var(--lime); }
 .cgrid .lg { overflow: hidden; }
-.cgrid .lg img { width: auto; height: var(--h, 50%); max-width: 78%; object-fit: contain; filter: brightness(0); transition: filter .3s, transform .5s var(--ease); }
-.cgrid .lg.raw img { filter: grayscale(1) contrast(1.25) brightness(.85); }
+.cgrid .lg img { position: absolute; inset: 0; margin: auto; width: auto; height: var(--h, 50%); max-width: 78%; object-fit: contain; filter: brightness(0); transition: filter .3s, transform .5s var(--ease); }
 .cgrid .lg:hover img { filter: brightness(0) invert(1); transform: scale(1.05); }
-.cgrid .lg.raw:hover img { filter: grayscale(1) invert(1); }
 @media (max-width: 900px) { .cgrid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .cgrid:not(.past) { grid-template-columns: repeat(2, 1fr); } .cgrid div, .cgrid .you { padding: 10px; } .cgrid .you { font-size: 15px; } .cgrid .lg img { max-width: 84%; } }
 .sub-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 24px; flex-wrap: wrap; margin: 0 0 20px; }
@@ -606,16 +604,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
   <section class="clients band" id="clientes">
     <div class="wrap">
-      <div class="sec-head"><span class="tag">Quem confia na Lean</span><h2>Clientes</h2><p>Marcas de esporte, indústria, varejo, saúde e mercado imobiliário que escolheram a Lean.</p></div>
+      <div class="sec-head"><span class="tag">Marcas</span><h2>Clientes</h2><p>Marcas de esporte, indústria, varejo, saúde e mercado imobiliário que escolheram a Lean.</p></div>
       <div class="sub-h"><h3>Quem confia</h3><p><b>11 marcas</b> trabalhando com a Lean hoje.</p></div>
       <div class="cgrid">
-        <div class="lg raw"><img src="img/clientes/iquine.svg" alt="Tintas Iquine" loading="lazy" width="200" height="80" style="--h:46%"></div>
-        <div class="lg raw"><img src="img/clientes/becker.webp" alt="Becker" loading="lazy" width="200" height="80" style="--h:61%"></div>
+        <div class="lg"><img src="img/clientes/iquine.webp" alt="Tintas Iquine" loading="lazy" width="200" height="80" style="--h:43%"></div>
+        <div class="lg"><img src="img/clientes/becker-3.webp" alt="Becker" loading="lazy" width="200" height="80" style="--h:64%"></div>
         <div class="lg"><img src="img/clientes/camarada.webp" alt="Camarada Camarão" loading="lazy" width="200" height="80" style="--h:40%"></div>
         <div class="lg"><img src="img/clientes/frisabor.webp" alt="Sorvetes Frisabor" loading="lazy" width="200" height="80" style="--h:53%"></div>
-        <div class="lg"><img src="img/clientes/due.webp" alt="DUE Incorporadora" loading="lazy" width="200" height="80" style="--h:66%"></div>
-        <div class="lg"><img src="img/clientes/ifp.webp" alt="Instituto do Fígado e Transplantes de Pernambuco" loading="lazy" width="200" height="80" style="--h:66%"></div>
-        <div class="lg"><img src="img/clientes/america.webp" alt="América Futebol Clube" loading="lazy" width="200" height="80" style="--h:60%"></div>
+        <div class="lg"><img src="img/clientes/due.webp" alt="DUE Incorporadora" loading="lazy" width="200" height="80" style="--h:64%"></div>
+        <div class="lg"><img src="img/clientes/ifp.webp" alt="Instituto do Fígado e Transplantes de Pernambuco" loading="lazy" width="200" height="80" style="--h:64%"></div>
+        <div class="lg"><img src="img/clientes/america-2.webp" alt="América Futebol Clube" loading="lazy" width="200" height="80" style="--h:64%"></div>
         <div class="lg"><img src="img/clientes/movicidade.webp" alt="Movicidade" loading="lazy" width="200" height="80" style="--h:33%"></div>
         <div class="lg"><img src="img/clientes/como-registrar.webp" alt="Como Registrar" loading="lazy" width="200" height="80" style="--h:42%"></div>
         <div class="lg"><img src="img/clientes/castfc.webp" alt="Cast FC" loading="lazy" width="200" height="80" style="--h:49%"></div>
@@ -625,9 +623,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
       <div class="sub-h past-h"><h3>Quem confiou</h3><p><b>9 marcas</b> que já passaram pela Lean.</p></div>
       <div class="cgrid past">
         <div class="lg"><img src="img/clientes/betnacional.webp" alt="Betnacional" loading="lazy" width="200" height="80" style="--h:42%"></div>
-        <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80" style="--h:62%"></div>
+        <div class="lg"><img src="img/clientes/pagbet.png" alt="Pagbet" loading="lazy" width="200" height="80" style="--h:50%"></div>
         <div class="lg"><img src="img/clientes/vinijr.webp" alt="Instituto Vini Jr." loading="lazy" width="200" height="80" style="--h:46%"></div>
-        <div class="lg"><img src="img/clientes/zro.webp" alt="Z.ro Bank" loading="lazy" width="200" height="80" style="--h:49%"></div>
+        <div class="lg"><img src="img/clientes/zro.webp" alt="Z.ro Bank" loading="lazy" width="200" height="80" style="--h:40%"></div>
         <div class="lg"><img src="img/clientes/naturemix.webp" alt="Naturemix" loading="lazy" width="200" height="80" style="--h:32%"></div>
         <div class="lg"><img src="img/clientes/maxplural.webp" alt="MaxPlural" loading="lazy" width="200" height="80" style="--h:25%"></div>
         <div class="lg"><img src="img/clientes/bueno.webp" alt="Bueno Wines" loading="lazy" width="200" height="80" style="--h:59%"></div>
